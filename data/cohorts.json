@@ -1,0 +1,146 @@
+[
+  {
+    "week": "2026-09-28",
+    "channel": "organic",
+    "trials": 700,
+    "opened": 602,
+    "graded": 504,
+    "practice": 168,
+    "paid": 84
+  },
+  {
+    "week": "2026-09-28",
+    "channel": "ads",
+    "trials": 350,
+    "opened": 259,
+    "graded": 168,
+    "practice": 42,
+    "paid": 28
+  },
+  {
+    "week": "2026-10-05",
+    "channel": "organic",
+    "trials": 675,
+    "opened": 581,
+    "graded": 486,
+    "practice": 162,
+    "paid": 81
+  },
+  {
+    "week": "2026-10-05",
+    "channel": "ads",
+    "trials": 425,
+    "opened": 315,
+    "graded": 204,
+    "practice": 51,
+    "paid": 34
+  },
+  {
+    "week": "2026-10-12",
+    "channel": "organic",
+    "trials": 650,
+    "opened": 559,
+    "graded": 468,
+    "practice": 156,
+    "paid": 78
+  },
+  {
+    "week": "2026-10-12",
+    "channel": "ads",
+    "trials": 500,
+    "opened": 370,
+    "graded": 240,
+    "practice": 60,
+    "paid": 40
+  },
+  {
+    "week": "2026-10-19",
+    "channel": "organic",
+    "trials": 625,
+    "opened": 538,
+    "graded": 450,
+    "practice": 150,
+    "paid": 75
+  },
+  {
+    "week": "2026-10-19",
+    "channel": "ads",
+    "trials": 525,
+    "opened": 389,
+    "graded": 252,
+    "practice": 63,
+    "paid": 42
+  },
+  {
+    "week": "2026-10-26",
+    "channel": "organic",
+    "trials": 600,
+    "opened": 516,
+    "graded": 432,
+    "practice": 144,
+    "paid": 72
+  },
+  {
+    "week": "2026-10-26",
+    "channel": "ads",
+    "trials": 600,
+    "opened": 444,
+    "graded": 288,
+    "practice": 72,
+    "paid": 48
+  },
+  {
+    "week": "2026-11-02",
+    "channel": "organic",
+    "trials": 550,
+    "opened": 473,
+    "graded": 396,
+    "practice": 132,
+    "paid": 66
+  },
+  {
+    "week": "2026-11-02",
+    "channel": "ads",
+    "trials": 700,
+    "opened": 518,
+    "graded": 336,
+    "practice": 84,
+    "paid": 56
+  },
+  {
+    "week": "2026-11-09",
+    "channel": "organic",
+    "trials": 500,
+    "opened": 430,
+    "graded": 360,
+    "practice": 120,
+    "paid": 60
+  },
+  {
+    "week": "2026-11-09",
+    "channel": "ads",
+    "trials": 800,
+    "opened": 592,
+    "graded": 384,
+    "practice": 96,
+    "paid": 64
+  },
+  {
+    "week": "2026-11-16",
+    "channel": "organic",
+    "trials": 500,
+    "opened": 430,
+    "graded": 360,
+    "practice": 120,
+    "paid": 60
+  },
+  {
+    "week": "2026-11-16",
+    "channel": "ads",
+    "trials": 900,
+    "opened": 666,
+    "graded": 432,
+    "practice": 108,
+    "paid": 72
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "baseline": 0.10,
+  "target": 0.12,
+  "alpha": 0.05,
+  "power": 0.80,
+  "business_floor": 0.01,
+  "refund_margin": 0.005,
+  "control": {"trials": 4200, "graded": 2520, "practice": 756, "paid": 420, "refund": 21},
+  "examples": {
+    "growth": {"label": "Рост конверсии", "trials": 4200, "graded": 2520, "practice": 1008, "paid": 504, "refund": 20},
+    "uncertain": {"label": "Неопределённый эффект", "trials": 4200, "graded": 2520, "practice": 966, "paid": 441, "refund": 21},
+    "refunds": {"label": "Рост возвратов", "trials": 4200, "graded": 2520, "practice": 1008, "paid": 504, "refund": 55}
+  }
+}
