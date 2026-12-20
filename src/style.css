@@ -38,30 +38,9 @@ header {
   gap:22px;
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:720;
-  font-size:23px;
-  letter-spacing:-.7px;
-}
-
-.brand i {
-  font:italic 700 25px/1 Georgia,serif;
-  background:#e6c6a9;
-  color:#302336;
-  width:31px;
-  height:31px;
-  text-align:center;
-  border-radius:8px;
-}
-
-.topmeta {
-  color:#e2d9e7;
-  font-size:14px;
-  border-left:1px solid #6b5c75;
-  padding-left:22px;
+.section-label {
+  font-weight:600;
+  font-size:17px;
 }
 
 .demo {
@@ -378,9 +357,6 @@ footer {
   }
   .kpi {
     padding:14px;
-  }
-  .topmeta {
-    display:none;
   }
   article {
     padding:17px;

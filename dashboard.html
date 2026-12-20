@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Курсор — аналитика триала</title><style>:root {
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Конверсия из триала в подписку</title><style>:root {
   color-scheme:light;
   --text:#282334;
   --muted:#625e6b;
@@ -39,30 +39,9 @@ header {
   gap:22px;
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:720;
-  font-size:23px;
-  letter-spacing:-.7px;
-}
-
-.brand i {
-  font:italic 700 25px/1 Georgia,serif;
-  background:#e6c6a9;
-  color:#302336;
-  width:31px;
-  height:31px;
-  text-align:center;
-  border-radius:8px;
-}
-
-.topmeta {
-  color:#e2d9e7;
-  font-size:14px;
-  border-left:1px solid #6b5c75;
-  padding-left:22px;
+.section-label {
+  font-weight:600;
+  font-size:17px;
 }
 
 .demo {
@@ -380,9 +359,6 @@ footer {
   .kpi {
     padding:14px;
   }
-  .topmeta {
-    display:none;
-  }
   article {
     padding:17px;
   }
@@ -424,7 +400,7 @@ footer {
   }
 }
 </style></head>
-<body><header><div class="wrap top"><span class="brand"><i aria-hidden="true">к</i>Курсор</span><span class="topmeta">Продуктовая аналитика</span><span class="demo">Учебные данные</span></div></header>
+<body><header><div class="wrap top"><span class="section-label">Продуктовая аналитика</span><span class="demo">Учебные данные</span></div></header>
 <main class="wrap"><nav aria-label="Разделы дашборда"><button id="overviewBtn" aria-pressed="true" aria-controls="overview">Состояние продукта</button><button id="experimentBtn" aria-pressed="false" aria-controls="experiment">A/B-тест</button></nav>
 <section id="overview"><div class="heading"><div><h1>Пробный период</h1><p>Когорты по неделе первого триала, 28 сентября — 22 ноября 2026 года.</p></div><div class="filters"><label>Когорты<select id="period"><option value="all">Все 8 недель</option><option value="early">Первые 4 недели</option><option value="late">Последние 4 недели</option></select></label><label>Привлечение<select id="channel"><option value="all">Все каналы</option><option value="organic">Органика</option><option value="ads">Реклама</option></select></label></div></div>
 <div class="kpis" id="kpis"></div><div class="grid"><article><h2>Конверсия в оплату по когортам</h2><p>Первая успешная оплата в течение 14 суток от старта.</p><div id="trend"></div><div class="note" id="trendNote"></div></article>
@@ -435,7 +411,7 @@ footer {
 <div class="kpis" id="testKpis"></div><article class="full"><h2>Контроль и вариант B</h2><p id="sampleNote"></p><div class="scroll"><table><thead><tr><th>Метрика</th><th>Контроль A</th><th>Вариант B</th><th>Разница B − A</th></tr></thead><tbody id="arms"></tbody></table></div><div class="note" id="intervals"></div></article>
 <div class="grid experiment-grid"><article><h2>Правило решения</h2><div id="verdict" class="verdict" aria-live="polite"></div><p>Для запуска нижняя граница 95% ДИ прироста оплаты должна быть выше нуля, оценка прироста — не меньше 1 п. п., а верхняя односторонняя 95% граница прироста возвратов — ниже 0,5 п. п.</p></article><article><h2>Что объясняет эффект</h2><p>Доля завершивших тренировку D7 показывает, изменила ли подсказка поведение. Доля сдавших первый урок D7 проверяет сопоставимость пути до показа.</p><p>Возвраты D21 на участника учитывают нежелательные покупки. В знаменателе всех долей — все назначенные в группу студенты.</p></article></div>
 <details><summary>Протокол измерения</summary><p>Новые пользователи без предыдущего триала и оплат. Назначение случайное, 1:1, при первом старте и до показа экрана. Вариант сохраняется за студентом. Контроль открывает тренировку из меню. В обеих группах одинаковы упражнения, цена и длина триала.</p><p>Основная метрика — первая успешная оплата D14. Возврат — возврат этой оплаты до D21. До анализа сверяем биллинг и назначения, проверяем баланс групп (SRM, χ², p &lt; 0,01). Примеры предполагают полные окна и пройденные проверки. Интервалы разности долей рассчитаны методом Ньюкомба по интервалам Уилсона.</p></details></section>
-<footer>Курсор, учебная EdTech-платформа. Синтетические когорты и сценарии.</footer></main>
+<footer>Дашборд построен на синтетических когортах. Сценарии A/B-теста иллюстративные.</footer></main>
 <script type="application/json" id="source">{"cohorts": [{"week": "2026-09-28", "channel": "organic", "trials": 700, "opened": 602, "graded": 504, "practice": 168, "paid": 84}, {"week": "2026-09-28", "channel": "ads", "trials": 350, "opened": 259, "graded": 168, "practice": 42, "paid": 28}, {"week": "2026-10-05", "channel": "organic", "trials": 675, "opened": 581, "graded": 486, "practice": 162, "paid": 81}, {"week": "2026-10-05", "channel": "ads", "trials": 425, "opened": 315, "graded": 204, "practice": 51, "paid": 34}, {"week": "2026-10-12", "channel": "organic", "trials": 650, "opened": 559, "graded": 468, "practice": 156, "paid": 78}, {"week": "2026-10-12", "channel": "ads", "trials": 500, "opened": 370, "graded": 240, "practice": 60, "paid": 40}, {"week": "2026-10-19", "channel": "organic", "trials": 625, "opened": 538, "graded": 450, "practice": 150, "paid": 75}, {"week": "2026-10-19", "channel": "ads", "trials": 525, "opened": 389, "graded": 252, "practice": 63, "paid": 42}, {"week": "2026-10-26", "channel": "organic", "trials": 600, "opened": 516, "graded": 432, "practice": 144, "paid": 72}, {"week": "2026-10-26", "channel": "ads", "trials": 600, "opened": 444, "graded": 288, "practice": 72, "paid": 48}, {"week": "2026-11-02", "channel": "organic", "trials": 550, "opened": 473, "graded": 396, "practice": 132, "paid": 66}, {"week": "2026-11-02", "channel": "ads", "trials": 700, "opened": 518, "graded": 336, "practice": 84, "paid": 56}, {"week": "2026-11-09", "channel": "organic", "trials": 500, "opened": 430, "graded": 360, "practice": 120, "paid": 60}, {"week": "2026-11-09", "channel": "ads", "trials": 800, "opened": 592, "graded": 384, "practice": 96, "paid": 64}, {"week": "2026-11-16", "channel": "organic", "trials": 500, "opened": 430, "graded": 360, "practice": 120, "paid": 60}, {"week": "2026-11-16", "channel": "ads", "trials": 900, "opened": 666, "graded": 432, "practice": 108, "paid": 72}], "experiment": {"baseline": 0.1, "target": 0.12, "alpha": 0.05, "power": 0.8, "business_floor": 0.01, "refund_margin": 0.005, "control": {"trials": 4200, "graded": 2520, "practice": 756, "paid": 420, "refund": 21}, "examples": {"growth": {"label": "Рост конверсии", "trials": 4200, "graded": 2520, "practice": 1008, "paid": 504, "refund": 20}, "uncertain": {"label": "Неопределённый эффект", "trials": 4200, "graded": 2520, "practice": 966, "paid": 441, "refund": 21}, "refunds": {"label": "Рост возвратов", "trials": 4200, "graded": 2520, "practice": 1008, "paid": 504, "refund": 55}}}, "plan": {"sample": 3841, "weekly": 1200.0, "weeks": 7}}</script><script>'use strict';
 const {cohorts, experiment, plan} = JSON.parse(document.getElementById('source').textContent);
 const get = id => document.getElementById(id);
