@@ -1,0 +1,55 @@
+name: edtech-analytics
+services:
+  warehouse:
+    image: postgres:18.6
+    environment:
+      POSTGRES_DB: superset
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 superset/start.py first}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d superset"]
+      interval: 3s
+      timeout: 3s
+      retries: 45
+  provision:
+    build:
+      context: ./superset
+      dockerfile_inline: |
+        FROM postgres:18.6
+        COPY init-db.sh /opt/edtech/init-db.sh
+    entrypoint: ["sh", "/opt/edtech/init-db.sh"]
+    environment:
+      PGHOST: warehouse
+      PGUSER: postgres
+      PGDATABASE: superset
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Run python3 superset/start.py first}
+      METADATA_PASSWORD: ${METADATA_PASSWORD:?Run python3 superset/start.py first}
+      READER_PASSWORD: ${READER_PASSWORD:?Run python3 superset/start.py first}
+    depends_on:
+      warehouse:
+        condition: service_healthy
+  web:
+    build: ./superset
+    environment:
+      SUPERSET_CONFIG_PATH: /opt/edtech/config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Run python3 superset/start.py first}
+      METADATA_PASSWORD: ${METADATA_PASSWORD:?Run python3 superset/start.py first}
+      PGPASSWORD: ${READER_PASSWORD:?Run python3 superset/start.py first}
+      LOCAL_ADMIN_PASSWORD: ${LOCAL_ADMIN_PASSWORD:?Run python3 superset/start.py first}
+    depends_on:
+      warehouse:
+        condition: service_healthy
+      provision:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${SUPERSET_PORT:-8088}:8088"
+    command: ["/bin/sh", "/opt/edtech/start-web.sh"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8088/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 90s
+volumes:
+  pgdata:

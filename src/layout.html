@@ -1,15 +1,26 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Конверсия из триала в подписку</title><style>{{STYLE}}</style></head>
-<body><header><div class="wrap top"><span class="section-label">Продуктовая аналитика</span><span class="demo">Учебные данные</span></div></header>
-<main class="wrap"><nav aria-label="Разделы дашборда"><button id="overviewBtn" aria-pressed="true" aria-controls="overview">Состояние продукта</button><button id="experimentBtn" aria-pressed="false" aria-controls="experiment">A/B-тест</button></nav>
-<section id="overview"><div class="heading"><div><h1>Пробный период</h1><p>Когорты по неделе первого триала, 28 сентября — 22 ноября 2026 года.</p></div><div class="filters"><label>Когорты<select id="period"><option value="all">Все 8 недель</option><option value="early">Первые 4 недели</option><option value="late">Последние 4 недели</option></select></label><label>Привлечение<select id="channel"><option value="all">Все каналы</option><option value="organic">Органика</option><option value="ads">Реклама</option></select></label></div></div>
-<div class="kpis" id="kpis"></div><div class="grid"><article><h2>Конверсия в оплату по когортам</h2><p>Первая успешная оплата в течение 14 суток от старта.</p><div id="trend"></div><div class="note" id="trendNote"></div></article>
-<article><h2>Путь до первой тренировки</h2><p>Доля участников выбранных когорт за 7 суток.</p><div id="funnel"></div><div class="note" id="funnelNote"></div></article></div>
-<article class="full"><h2>Каналы привлечения</h2><p>Сопоставьте долю канала и конверсию внутри него, чтобы объяснить изменение общего показателя.</p><div class="scroll"><table><thead><tr><th>Источник</th><th>Триалы</th><th>Доля триалов</th><th>Сдали урок</th><th>Оплатили</th><th>Конверсия в оплату</th></tr></thead><tbody id="channels"></tbody></table></div></article>
-<details><summary>Как читать показатели</summary><p>Каждый студент входит в одну когорту по времени начала первого семидневного триала. D7 и D14 обозначают первые 7 и 14 полных суток. На дату среза 20 декабря у всех показанных когорт закрыты оба окна.</p><p>Число триалов показывает охват. Зачёт первого урока означает, что студент увидел оценку и получил доступ к тренировке. Завершение тренировки показывает, воспользовался ли он повторением. Воронка вложенная. Оплатить можно с любого шага, поэтому оплата показана отдельно.</p><p>В числителе конверсии каждый успешно оплативший студент учтён один раз, включая последующие возвраты. Итоги взвешены по числу триалов. Органика и реклама зафиксированы при первом старте.</p></details></section>
-<section id="experiment" hidden><div class="heading"><div><h1>Тренировка после зачёта</h1><p>Вариант B предлагает три вопроса по пройденной теме на экране оценки.</p></div><label>Данные эксперимента<select id="scenario"><option value="plan">План, до запуска</option></select></label></div>
-<div class="kpis" id="testKpis"></div><article class="full"><h2>Контроль и вариант B</h2><p id="sampleNote"></p><div class="scroll"><table><thead><tr><th>Метрика</th><th>Контроль A</th><th>Вариант B</th><th>Разница B − A</th></tr></thead><tbody id="arms"></tbody></table></div><div class="note" id="intervals"></div></article>
-<div class="grid experiment-grid"><article><h2>Правило решения</h2><div id="verdict" class="verdict" aria-live="polite"></div><p>Для запуска нижняя граница 95% ДИ прироста оплаты должна быть выше нуля, оценка прироста — не меньше 1 п. п., а верхняя односторонняя 95% граница прироста возвратов — ниже 0,5 п. п.</p></article><article><h2>Что объясняет эффект</h2><p>Доля завершивших тренировку D7 показывает, изменила ли подсказка поведение. Доля сдавших первый урок D7 проверяет сопоставимость пути до показа.</p><p>Возвраты D21 на участника учитывают нежелательные покупки. В знаменателе всех долей — все назначенные в группу студенты.</p></article></div>
-<details><summary>Протокол измерения</summary><p>Новые пользователи без предыдущего триала и оплат. Назначение случайное, 1:1, при первом старте и до показа экрана. Вариант сохраняется за студентом. Контроль открывает тренировку из меню. В обеих группах одинаковы упражнения, цена и длина триала.</p><p>Основная метрика — первая успешная оплата D14. Возврат — возврат этой оплаты до D21. До анализа сверяем биллинг и назначения, проверяем баланс групп (SRM, χ², p &lt; 0,01). Примеры предполагают полные окна и пройденные проверки. Интервалы разности долей рассчитаны методом Ньюкомба по интервалам Уилсона.</p></details></section>
-<footer>Дашборд построен на синтетических когортах. Сценарии A/B-теста иллюстративные.</footer></main>
-<script type="application/json" id="source">{{DATA}}</script><script>{{SCRIPT}}</script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конверсия из триала в подписку</title><style>{{STYLE}}</style>
+</head>
+<body>
+<header><div class="wrap mast"><strong>Продуктовая аналитика</strong><span>Учебные данные</span></div></header>
+<main class="wrap">
+  <h1>Конверсия из триала в подписку</h1>
+  <p class="lead">Восемь недельных когорт, 28 сентября — 22 ноября 2026 года. На этой странице показаны итоги по всем каналам. Фильтры и сравнение групп доступны в локальном Apache Superset.</p>
+  <nav aria-label="Материалы кейса"><a class="primary" href="superset/edtech-dashboard.zip" download>Скачать дашборд Superset</a><a href="https://github.com/Alexxios/edtech-product-analytics#local-superset">Как открыть локально</a><a href="slides/case.pdf">Презентация в PDF</a></nav>
+  <section aria-label="Показатели продукта" class="metrics">{{KPIS}}</section>
+  <div class="pair"><section class="panel"><h2>Конверсия по неделе старта</h2><p>Доля студентов с первой успешной оплатой за 14 суток.</p>{{TREND}}<p class="note">{{MIX}}</p></section>
+  <section class="panel"><h2>До первой тренировки</h2><p>Учебный путь за первые 7 суток. Оплата возможна на любом этапе.</p>{{FUNNEL}}<p class="note">{{GAP}}</p></section></div>
+  <section class="panel"><h2>Каналы привлечения</h2><div class="scroll"><table><thead><tr><th>Источник</th><th>Триалы</th><th>Доля триалов</th><th>Первые оплаты</th><th>Конверсия D14</th></tr></thead><tbody>{{CHANNELS}}</tbody></table></div></section>
+  <section class="panel"><h2>Что проверит A/B-тест</h2><p>В контроле тренировка доступна в меню. В варианте B студент видит вход в неё и на экране зачёта. Основная метрика — оплата D14, защитная — возврат первой оплаты к D21. {{PLAN}}</p>
+  <h3>Три примера решения</h3><p>Эксперимент ещё не проводился. В таблице — иллюстративные исходы, все разницы указаны в процентных пунктах.</p>
+  <div class="scroll"><table><thead><tr><th>Сценарий</th><th>Прирост оплаты</th><th>95% ДИ оплаты</th><th>Верхняя граница возвратов</th><th>Решение</th></tr></thead><tbody>{{DECISIONS}}</tbody></table></div>
+  <p class="note">Показ расширяют, если нижняя граница интервала прироста оплаты выше нуля, оценка прироста не ниже 1 п. п., а верхняя односторонняя 95% граница прироста возвратов ниже 0,5 п. п.</p></section>
+  <details class="panel previews"><summary>Как выглядит дашборд в Apache Superset</summary>
+    <figure><figcaption>Состояние продукта. Полная выборка по обоим каналам.</figcaption><a href="superset/previews/product.png"><img loading="lazy" src="superset/previews/product.png" alt="Нативные фильтры периода и канала, четыре показателя, график недельных когорт, воронка и таблица каналов"></a></figure>
+    <figure><figcaption>A/B-тест. Три иллюстративных сценария и правила решения.</figcaption><a href="superset/previews/experiment.png"><img loading="lazy" src="superset/previews/experiment.png" alt="Вкладка эксперимента с фильтром сценария, результатами групп A и B и доверительными интервалами"></a></figure>
+  </details>
+  <footer><a href="https://github.com/Alexxios/edtech-product-analytics">Репозиторий с данными и методикой</a></footer>
+</main></body></html>

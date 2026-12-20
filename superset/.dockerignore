@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!init-db.sh
+!config.py
+!initialize.py
+!start-web.sh
+!edtech-dashboard.zip
